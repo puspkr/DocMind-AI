@@ -1,0 +1,10 @@
+streamlit
+pypdf
+langchain
+langchain-community
+langchain-huggingface
+faiss-cpu
+sentence-transformers
+huggingface_hub
+matplotlib
+wordcloud
