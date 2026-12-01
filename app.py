@@ -1,10 +1,10 @@
 import streamlit as st
 from pypdf import PdfReader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings, HuggingFaceEndpoint
 from langchain_community.vectorstores import FAISS
-from langchain.chains import ConversationalRetrievalChain
-from langchain.memory import ConversationBufferMemory
+from langchain_classic.chains import ConversationalRetrievalChain
+from langchain_classic.memory import ConversationBufferMemory
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 import os
@@ -17,7 +17,7 @@ st.markdown("""
     <style>
     .main-header {font-size: 2.5rem; font-weight: 700; color: #1E3A8A;}
     .sub-header {font-size: 1.1rem; color: #4B5563; margin-bottom: 20px;}
-    .source-box {background-color: #F3F4F6; padding: 10px; border-radius: 8px; border-left: 4px solid #2563EB; margin-top: 5px; font-size: 0.9rem;}
+    .source-box {background-color: #F3F4F6; color: #111827; padding: 10px; border-radius: 8px; border-left: 4px solid #2563EB; margin-top: 5px; font-size: 0.9rem;}
     </style>
 """, unsafe_allow_html=True)
 
@@ -126,7 +126,7 @@ with tab1:
         user_question = st.chat_input("Ask any question from your uploaded documents...")
         if user_question:
             with st.spinner("Searching vector database & generating answer..."):
-                response = st.session_state.conversation({"question": user_question})
+                response = st.session_state.conversation.invoke({"question": user_question})
                 st.session_state.chat_history.append({
                     "question": user_question,
                     "answer": response["answer"],
