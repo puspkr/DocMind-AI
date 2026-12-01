@@ -9,10 +9,10 @@ from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 import os
 
-# Page Configuration
+
 st.set_page_config(page_title="DocuMind AI - Intelligent RAG System", page_icon="🧠", layout="wide")
 
-# Custom CSS for Professional UI
+
 st.markdown("""
     <style>
     .main-header {font-size: 2.5rem; font-weight: 700; color: #1E3A8A;}
@@ -24,7 +24,7 @@ st.markdown("""
 st.markdown('<div class="main-header">🧠 DocuMind AI: Enterprise Knowledge Assistant</div>', unsafe_allow_html=True)
 st.markdown('<div class="sub-header">Context-Aware Multi-Document Question Answering System using RAG & Vector Search</div>', unsafe_allow_html=True)
 
-# Sidebar for API Key & File Upload
+
 with st.sidebar:
     st.header("⚙️ System Configuration")
     hf_token = st.text_input("Enter HuggingFace API Token:", type="password", help="Get free token from huggingface.co/settings/tokens")
@@ -34,7 +34,7 @@ with st.sidebar:
     pdf_docs = st.file_uploader("Upload PDF Documents", accept_multiple_files=True, type=["pdf"])
     process_btn = st.button("🚀 Process & Index Documents", use_container_width=True)
 
-# Function to extract text with page metadata
+
 def extract_pdf_data(pdf_files):
     documents = []
     full_text = ""
@@ -52,7 +52,6 @@ def extract_pdf_data(pdf_files):
                 })
     return documents, full_text, total_pages
 
-# Function to create Vector Store
 def build_vector_store(documents):
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=150)
     texts = []
@@ -67,7 +66,6 @@ def build_vector_store(documents):
     vector_store = FAISS.from_texts(texts, embedding=embeddings, metadatas=metadatas)
     return vector_store, len(texts)
 
-# Initialize Session State
 if "conversation" not in st.session_state:
     st.session_state.conversation = None
 if "chat_history" not in st.session_state:
@@ -75,7 +73,7 @@ if "chat_history" not in st.session_state:
 if "doc_stats" not in st.session_state:
     st.session_state.doc_stats = None
 
-# Process Documents
+
 if process_btn:
     if not hf_token:
         st.sidebar.error("⚠️ Please enter your HuggingFace Token first!")
@@ -87,7 +85,7 @@ if process_btn:
             docs, full_text, total_pages = extract_pdf_data(pdf_docs)
             vector_store, total_chunks = build_vector_store(docs)
             
-            # Setup LLM (Mistral-7B-Instruct)
+            
             llm = HuggingFaceEndpoint(
                 repo_id="mistralai/Mistral-7B-Instruct-v0.3",
                 temperature=0.3,
@@ -116,7 +114,7 @@ if process_btn:
             }
             st.sidebar.success("✅ Knowledge Base Indexed Successfully!")
 
-# Main Interface Tabs
+
 tab1, tab2 = st.tabs(["💬 Intelligent Q&A Chat", "📊 Document Analytics Dashboard"])
 
 with tab1:
